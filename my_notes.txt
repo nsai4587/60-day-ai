@@ -1,0 +1,10 @@
+A context window is the maximum number of tokens a model can consider at once.
+LLM APIs are stateless, so the program resends the whole history each turn.
+Cost = input tokens x input price + output tokens x output price.
+A system prompt sets the model's role, rules and output format.
+"The API has no memory, so my program keeps a history list of every user and assistant message, 
+and sends the whole list with each request. The model reads it all and replies to the latest message. 
+The cost is that input tokens grow every turn: in my test they went from 214 to 490 in four turns, because earlier answers are resent each time. Very long chats eventually hit the context window, so real apps trim or summarise old messages.
+"I read the token usage from every response and calculate cost: input tokens times the input price plus output tokens times the output price. I log it per request and keep a running total. To control it, I cap output with max_tokens, keep system prompts and history short, trim or summarise old messages in long chats, and use the cheapest model that does the job well, like Haiku for extraction. In my own chat app, a 3-turn conversation cost about one hundredth of a cent, but cost grew each turn because the history is resent.
+"A value that never changes while the program runs. By convention it's written in CAPITALS.
+An f-string puts a variable's value inside text using {}. :.6f shows a number with 6 decimal places.

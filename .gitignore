@@ -1,5 +1,7 @@
 .venv/
 .ipynb_checkpoints
 .env
+.quiz_log.json
+
 
 

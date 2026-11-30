@@ -1,0 +1,18 @@
+[
+  {
+    "role": "user",
+    "content": "Start the quiz. Ask me the first question."
+  },
+  {
+    "role": "assistant",
+    "content": "Here is your first question.\n\n**Question 1:** Why does the program need to resend the whole conversation history with each request to the LLM API?"
+  },
+  {
+    "role": "user",
+    "content": "API are stateless, inorder to get the whole conversation history, we will add with histroy contains empty list so each turn will add whole chat to the list and model answer the latest message"
+  },
+  {
+    "role": "assistant",
+    "content": "Partly correct. You are right that the API is stateless and that the program keeps a history list, and that the model answers the latest message. But the key reason is missing: the API does not remember anything between calls, so the program must send the whole list every time, so the model can see the earlier messages.\n\n**Next question:** In the notes, a 4-turn chat's input tokens grew from 214 to 490. What causes this growth, and what does it mean for the cost of each new turn?"
+  }
+]
